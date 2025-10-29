@@ -36,7 +36,13 @@ export function ExcelToHtmlFormField() {
                 <FormControl>
                   <Switch
                     checked={field.value}
-                    onCheckedChange={field.onChange}
+                    onCheckedChange={(checked) => {
+                      field.onChange(checked);
+                      // Disable use_table_mode when html4excel is enabled
+                      if (checked) {
+                        form.setValue('parser_config.use_table_mode', false);
+                      }
+                    }}
                   ></Switch>
                 </FormControl>
               </div>
